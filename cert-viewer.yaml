@@ -1,0 +1,15 @@
+# Plugin to view TLS certificate details from a Secret
+# Place this file in your K9s plugins directory
+# - Linux, ~/.config/k9s/plugins/cert-viewerer.yaml
+# - MacOS, ~/Library/Application Support/k9s/plugins/cert-viewer.yaml
+plugins:
+  cert-viewer:
+    shortCut: Shift-C
+    description: View TLS Cert
+    scopes:
+      - secrets
+    command: sh
+    background: false
+    args:
+      - -c
+      - "kubectl get secret $NAME -n $NAMESPACE --context $CONTEXT -o json | jq -r '.data.\"tls.crt\"' | base64 -d | openssl x509 -text -noout | less -K"
